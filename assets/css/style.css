@@ -1,0 +1,1923 @@
+@media (max-width: 1200px) {
+  .main-container, .meteotheque-container, .map-container, .content-page {
+    max-width: 98vw;
+    padding: 18px 8px;
+  }
+  .meteotheque-courbe, .meteotheque-dash, .meteotheque-map {
+    width: 98vw;
+    padding: 18px 8px;
+    margin: 18px auto;
+  }
+}
+
+@media (max-width: 900px) {
+  .main-container, .meteotheque-container, .map-container, .content-page {
+    flex-direction: column;
+    gap: 16px;
+    padding: 12px 4px;
+    max-width: 100vw;
+  }
+  .meteotheque-courbe, .meteotheque-dash, .meteotheque-map {
+    width: 100vw;
+    padding: 12px 4px;
+  }
+  .item-container, .apercu, .map {
+    width: 100% !important;
+    min-width: 0;
+    margin: 0 auto 18px auto;
+  }
+}
+
+@media (max-width: 700px) {
+  body, html {
+    font-size: 14px;
+  }
+  nav ul {
+    gap: 30px;
+  }
+  .main-container, .meteotheque-container, .map-container, .content-page {
+    padding: 8px 2px;
+    max-width: 100vw;
+  }
+  .meteotheque-courbe, .meteotheque-dash, .meteotheque-map {
+    width: 100vw;
+    padding: 8px 2px;
+    margin: 10px auto;
+  }
+  .map, .apercu {
+    height: 220px !important;
+    min-width: 0;
+    width: 100% !important;
+  }
+  .item-container {
+    padding: 10px;
+    margin: 10px 0;
+    width: 98vw;
+  }
+  .accueil-content h1, .meteotheque-container h2, .content-page h1 {
+    font-size: 1.3rem;
+  }
+  .accueil-content p, .content-page p {
+    font-size: 1rem;
+  }
+  .accueil-actions, .button-container {
+    flex-direction: column;
+    gap: 12px;
+    width: 100%;
+  }
+  .btn-accueil, .button-create, .btn-supprimer {
+    width: 100%;
+    font-size: 1rem;
+    padding: 12px 0;
+  }
+  .form-item, form {
+    width: 98vw !important;
+    min-width: 0;
+    padding: 8px 2px;
+  }
+  .station-info, .station-data {
+    width: 98vw;
+    padding: 10px 2px;
+    margin: 10px auto;
+  }
+  .map-container {
+    padding: 8px 2px;
+    max-width: 100vw;
+  }
+  .map {
+    height: 180px !important;
+  }
+}
+
+
+/* CSS pour la barre de scroll
+
+::-webkit-scrollbar-button {
+    display: none;
+}
+
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f0f0f0;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: #888;
+    border-radius: 10px;
+    border: 3px solid #f0f0f0;
+} */
+
+main{
+    flex:1;
+  transform: scale(0.9); /* réduit toute la page à 90% */
+  transform-origin: top ;
+}
+
+/* CSS Body pour le background */
+body, html {
+    /* overflow: hidden;  */ /* c'est ça qui permet de ne pas avoir de scroll */
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    font-size: 16px;
+    font-family: Arial, Helvetica, sans-serif;
+    /* background: rgb(217, 234, 241); */
+    background:#f0f3f6;  
+    /* background: linear-gradient(#f1f1f1f1, #e6e5c8); */
+}
+
+body {
+  padding-top: 120px; /* ajuste selon la hauteur réelle de ta navbar */
+}
+
+body.PageConnexion {
+    background-image: url("http://127.0.0.1/SAE/assets/img/background_meteo2.jpg") ;
+    background-size: cover; 
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+a.dashboard-link {
+    text-decoration: none;
+    color: white;
+    font-weight: bold;
+    all: unset;
+    cursor: pointer; /* optionnel : pour garder l'aspect cliquable */
+    padding: 0px !important;
+}
+
+
+/* Image */
+img {
+    height: 50px;
+}
+
+
+/* CSS Header pour la barre de navigation */
+nav {
+    position: fixed;
+    top: 0;
+    z-index: 100000000000;
+    background: #f0f3f6;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 120px;
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+    overflow-x: auto;        /* Active le scroll horizontal */
+    white-space: nowrap;     /* Empêche le retour à la ligne */
+    -webkit-overflow-scrolling: touch; /* Permet le défilement fluide sur iOS */
+}
+
+nav::-webkit-scrollbar {
+  display: none;                  /* Chrome, Safari, Opera */
+}
+
+/* ::-webkit-scrollbar-button {
+    display: none;
+}
+
+::-webkit-scrollbar {
+    width: 12px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f0f0f0;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: #888;
+    border-radius: 10px;
+    border: 3px solid #f0f0f0;
+} */
+
+nav ul {
+    display: flex;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    gap: 100px;
+}
+
+nav li {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+}
+
+nav a {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-decoration: none;
+    color: #0C2333;
+    white-space: nowrap;
+    padding: 10px;
+    transition: all 0.3s ease;
+}
+
+nav a span {
+    margin : 5px;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+/* nav a:hover span {
+    opacity: 1;
+    white-space: nowrap;
+} */
+
+nav li a:hover,
+nav li a.active {
+    padding: 10px;
+    opacity: 1;
+    white-space: nowrap;
+    background-color: #0c23331b;
+    border-radius:10px ;
+    color: #0C2333 !important;
+}
+
+
+/* permet de centrer le contenu principal sous la barre de navigation
+
+main {
+    position: absolute;
+    top: 120px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    overflow-y: auto;
+    padding: 20px;
+} */
+
+/* ---------------------- */
+
+/* Bootstrap alerts */
+/* https://getbootstrap.com/docs/3.4/components/#alerts */
+/* .alert {
+    padding: 15px;
+    margin: 20px;
+    border: 1px solid transparent;
+    border-radius: 4px;
+} */
+
+.flash-container {
+  position: fixed;
+  top: 130px;
+  left: 1rem;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  align-items: flex-start;
+}
+
+.alert {
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  font-weight: 500;
+  width: fit-content;
+  max-width: 90%;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+  animation: slideIn 0.3s ease-out;
+  color: white;
+  font-size: 0.95rem;
+}
+
+@keyframes slideIn {
+  from {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+.alert-success {
+    color: #3c763d;
+    background-color: #dff0d8;
+    border-color: #d6e9c6;
+}
+.alert-info {
+    color: #31708f;
+    background-color: #d9edf7;
+    border-color: #bce8f1;
+}
+.alert-warning {
+    color: #8a6d3b;
+    background-color: #fcf8e3;
+    border-color: #faebcc;
+}
+.alert-danger {
+    color: #a94442;
+    background-color: #f2dede;
+    border-color: #ebccd1;
+}
+  
+/* https://philipwalton.github.io/solved-by-flexbox/demos/input-add-ons */
+
+/* ---------------------- */
+
+/* Page de connexion */
+
+/* Titre Connexion */
+.connexion-title{
+    position: relative;
+    text-align: center;
+    padding: 30px;
+    margin-bottom: 5px;
+    color: #ffffff;
+
+}
+
+/* Titre Inscription */
+.inscription-title {
+    padding: 20px;
+    position: relative;
+    text-align: center;
+    margin-bottom: 50px;
+    color: #ffffff;
+}
+
+/* Lien pour l'inscription */
+p.inscription {
+    position:relative;
+    text-align: center;}
+
+/* Lien pour la connexion */
+p.connexion-fait {
+    position: relative;
+    text-align: center;
+}
+
+
+/* Supprime toutes les bordures du formulaire */
+fieldset {
+    border: none !important;
+    padding: 0;
+}
+
+/* Container pour chaque champ avec label au-dessus */
+.form-group {
+    margin-bottom: 1em;
+}
+
+/* Espacement entre le label et le champ */
+.form-group label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 1em;
+}
+
+/* Les champs de saisie seront étendus pour occuper toute la largeur */
+.log-field, .pass-field {
+    width: 80%;
+    padding: 0.5em;
+    margin: 0.5em 0;
+    border: 1px solid #ccc;
+    background-color: #f9f9f9;
+    border-radius: 5px;
+}
+
+/* Ajustement du bouton d'affichage */
+button.affiche_mdp[type="button"] {
+    margin: 0.5em;
+    padding: 0.5em 1em;
+    background-color: #3982b3;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button.affiche_mdp[type="button"]:hover {
+    background-color: #17496B;
+}
+
+/* Ajustement du bouton de connexion */
+.connexion-field, .inscription-field {
+    border-radius: 25px;
+    font-size: 15px;
+    height: 50px;
+    width: 35%;
+    color: white;
+    background-color: #1C5880;
+    position:relative;
+    border: none;
+    display: block;
+    margin: auto;
+}
+
+.connexion-field:hover, .inscription-field:hover{
+    background-color: #17496B;
+}
+
+.login-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 80%;
+    margin: auto;
+    gap: 20px;
+}
+
+/* ---------------------- */
+
+/* Page d'ACCUEIL */
+/* Conteneur principal pour aligner la carte et le contenu à droite */
+/* .main-container {
+    display: flex;
+    justify-content: space-between;
+    padding: 10px 20px;
+    flex: 1;
+} */
+
+/* Bloc accueillant l'utilisateur */
+.page-accueil{
+	text-align: center;
+    /* background: linear-gradient(#236EA0, #EEEEE4); */
+    /* background-color: #236EA0; */
+	min-height: 100px;
+    }
+
+/* Carte - /!\ la taille peut etre modifiée mais DOIT être définie pour que la carte leaflet s'affiche */
+/* .map-container {
+    display: inline-block;
+    flex: 1;
+    margin-bottom: 10px;    
+}
+
+.map {
+    margin : 0 auto;
+    height: 650px;
+    width: 600px;
+    z-index: 9999;
+    border-radius: 25px;
+    border-style: solid;
+    border-color:#137C8B;
+} */
+
+.map-container {
+    width: 90%;
+    max-width: 100%;
+    margin: 40px auto;
+    background: #fff;
+    border-radius: 18px;
+    box-shadow: 0 8px 32px rgba(44, 62, 80, 0.15);
+    padding: 24px 16px 16px 16px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+}
+
+
+.map-container h2 {
+    font-size: 2.2rem;
+    color: #1C5880;
+    margin-bottom: 20px;
+    text-align: center;
+    letter-spacing: 1px;
+    font-weight: 700;
+}
+
+.map {
+    width: 100%;
+    height: 540px;
+    border-radius: 14px;
+    box-shadow: 0 2px 12px rgba(70, 139, 169, 0.10);
+    border: 2px solid none ; /* #137C8B; */
+    transition: box-shadow 0.2s, border-color 0.2s;
+    margin: 10px;
+}
+
+.map:hover {
+    box-shadow: 0 4px 24px rgba(70, 139, 169, 0.18);
+    border-color: #1C5880;
+}
+
+
+
+/* Conteneur de la barre de recherche */
+.search label {
+    font-size: 15px;
+    margin: 0 8px 0 0;
+}
+
+.search1 label {
+    font-size: 15px;
+    margin: 10px;}
+
+.search, .search1{
+    margin: 10px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: 60%;
+    background: rgb(241, 241, 237);
+    padding: 10px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Style du champ de recherche */
+.search input, select {
+    padding: 10px;
+    font-size: 16px;
+    border: none;
+    outline: none;
+    width: 800px; /* Ajuste la largeur */
+    border-radius: 15px; /* Coins arrondis */
+    background-color: #fffefe;
+    font-size: 15px
+}
+
+/* Bouton de recherche */
+.search-button {
+    background-color: #f1f1f1f1;
+    border: none;
+    padding: 8px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background 0.3s ease-in-out;
+}
+
+/* Image dans le bouton */
+.search-button img {
+    width: 20px;
+    height: 20px;
+}
+
+/* Effet au survol */
+.search-button:hover {
+    background-color: #cfcfcff1;
+}
+
+/* Content-page : Bloc de texte et titre  */
+.content-page {
+	background-image: url("http://127.0.0.1/SAE/assets/img/bloc_accueil.jpg");
+    background-size: cover;
+    background-position: center;
+    border-radius: 10px;
+    padding: 100px;
+    margin: 50px;
+}
+
+.content-page h1 {
+    position: relative;
+    text-align: center;
+	font-size: 40px;
+    color: #846a49;
+}
+
+.content-container {
+    display: flex;
+    flex-direction: column;
+    gap: 27px;
+}
+
+/* Zone de texte pour présenter */
+/* .content-page2 {
+    align-items: center;
+    background-color: white;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    padding: 20px 30px;
+    text-align: center;
+    border-radius: 10px;
+    margin: 30px;
+    height: auto;
+    width: 80%;
+}
+
+.content-page2 p{
+    text-align: justify;
+}
+    
+.button-container {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-top: 20px;
+}
+
+/* Bloc avec bouton pour rediriger vers la connexion - inscription */
+/* .inscription-button, .connexion-button, .profile-button, .dash-button{
+    background-color: #1C5880;
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: bold;
+    text-align: center;
+    font-size: 15px;
+    padding: 15px 20px;
+}
+
+.inscription-button:hover, .connexion-button:hover, .profile-button:hover, .dash-button:hover{
+    background-color: #17496B;
+} */
+
+/* ---------------------- */
+
+/* Page météothèque */
+
+/* Bouton pour la création des items */
+/* .button-create {
+    display: inline-block;
+    background-color: #1C5880;
+    color: white;
+    border-radius: 25px;
+    text-align: start;
+    margin-bottom: 20px;
+    align-self: center;
+}
+
+.button-create:hover {
+    background-color: #17496B;
+} */
+
+/* Mise en forme des liens */
+/* .meteotheque-dash a, .meteotheque-courbe a, .meteotheque-map a{
+    text-decoration: none;
+    font-weight: bold;
+    font-size: 15px;
+    padding: 15px 20px;
+    transition: transform 0.2s ease-in-out;
+} */
+
+/* Centrage du titre des blocs */
+.meteotheque-container h2 {
+	font-size: 30px;
+    text-align: center;
+    width: 100%;
+    color: #1C5880;
+}
+
+/* Mise en place d'une grille pour les différents blocs*/
+.meteotheque-container {
+    display: flex;
+    flex-direction: column;
+    align-items: start;
+    gap: 30px;
+    grid-template-columns: repeat(auto-fit, minmax(590px, 1fr)); /* Colonnes dynamiques */
+    justify-content: center;
+}
+
+
+/* .meteotheque-dash,
+.meteotheque-courbe,
+.meteotheque-map {
+    width: 92%;
+    background: white;
+    margin: 30px;
+    padding: 30px 50px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    height: auto;
+    text-align: center;
+}
+
+/* Bloc du dashboard
+.meteotheque-dash{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    text-align: center;
+}
+
+/* Liste dashboard, aligné dans le bloc
+.meteotheque-dash li{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+/* De même pour l'image, aligné et centrer
+.meteotheque-dash li img {
+    margin: 0 auto;
+    width: 150px;
+    height: 150px;
+}
+
+/* Grille pour chaque élément, 2 par 2
+.meteotheque-dash ul {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    list-style: none;
+    padding: 0;
+} */
+
+/* Centrage des listes de courbes */
+/* .meteotheque-courbe li {
+    display: flex;
+    align-items: center;
+    text-align: center;
+    margin: 20px;
+} */
+
+ /* Liste des cartes */
+.meteotheque-map ul {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    justify-content: center;
+}
+
+.meteotheque-map ul a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.meteotheque-map a:hover:not(.button-create), 
+.meteotheque-dash a:hover:not(.button-create), 
+.meteotheque-courbe a:hover:not(.button-create) {
+    transform: scale(1.05);
+}
+
+/* ---------------------- */
+
+/* Dashboard principal */
+#dashboard {
+    margin: 20px;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+    min-height: 500px;
+}
+
+/* Input titre du dashboard */
+#titre, .titre {
+    font-size: 20px;
+    font-weight: bold;
+    border: 1px solid transparent;
+    border-radius: 10px;
+    background: #f1f1f1;
+    text-align: center;
+    width: 50%;
+    padding: 10px;
+    outline: none;
+    margin: 0 auto;
+    display: block;
+}
+
+
+.my-list {
+  display: flex;
+  flex-direction: row;
+  gap: 24px; /* espace entre les courbes */
+  overflow-x: auto;
+  padding: 16px 0;
+  width: 100%;
+  padding: 16px;
+  margin: 0;
+  /* Optionnel : limite la hauteur si besoin */
+}
+
+
+.item-container {
+    background-color: #e0e0e0; /* gris clair pour un look moderne */
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    margin: 40px 10px;
+    transition: 0.3s ease-in-out;
+    text-align: center;
+}
+
+.item-container:hover, .item-container:hover .item, .container:hover,
+.demande-user:hover, form:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  cursor: pointer;
+}
+
+.item-container input, .container input{
+  font-size: 24px;
+  font-weight: bold;
+  text-align: center;
+  padding: 10px 0px;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background-color: #ffffff;
+  color: #333;
+  width: 400px;
+  margin: 0 auto 30px;
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.item input:focus, 
+.item input:hover,
+.container input:hover {
+  border-color: #2196f3;
+  background-color: #f0f8ff;
+  outline: none;
+  box-shadow: 0 0 8px rgba(33, 150, 243, 0.3);
+}
+
+.btn-supprimer, .button-container a, .btn-modifier, .btn-create{
+  background-color: #fee2e2; /* rouge pâle */
+  color: #b91c1c;            /* rouge foncé */
+  font-weight: 500;
+  padding: 0.25rem 1rem;     /* py-1 px-4 */
+  border-radius: 0.75rem;    /* rounded-xl */
+  text-decoration: none;
+  transition: background-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s ease;
+  display: inline-block;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+  margin-top: 20px;
+  padding: 15px 20px;
+  font-weight: bold;
+}
+
+.btn-supprimer:hover, .button-container a:hover, .btn-modifier:hover, .btn-create:hover, nav a:hover {
+  background-color: #fecaca; /* rouge un peu plus foncé au hover */
+  color: #991b1b;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15); /* effet d'ombre */
+  transform: scale(1.05);
+}
+
+.btn-modifier {
+    background-color: #dbeafe !important; /* bleu pâle */
+    color: #1e40af !important;            /* bleu foncé */
+}
+
+.btn-modifier:hover {
+    background-color: #bfdbfe !important; /* bleu un peu plus vif au hover */
+    color: #1e3a8a !important;
+}
+
+.btn-create {
+    background-color: #bbf7d0 !important; /* vert pâle */
+    color: #166534 !important;            /* vert foncé */
+}
+
+.btn-create:hover {
+    background-color: #86efac !important; /* vert un peu plus vif au hover */
+    color: #14532d !important;
+}
+
+.btn-post {
+    background-color: white !important;
+}
+
+/* Grid des items du dashboard */
+#grid_dashboard {
+    justify-items: center;
+    border: 1px solid rgb(255, 255, 255);
+    border-radius: 10px;
+    margin: 10px 0;
+    padding: 20px;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+    width: auto;
+    height: 100%;
+    min-height: inherit; /* Hérite de la hauteur minimale */
+}
+
+.deletedash-button {
+    background-color: #d9534f;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 15px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.deletedash-button:hover {
+    background-color: #c9302c;
+}
+
+/* Modifiable mais sert aux pop up */
+#pop_up {
+    visibility: hidden;
+    position: fixed;
+    z-index: 2;
+    width: 80%;
+    height: 70%;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    overflow: auto;
+    background-color: white;
+}
+
+#fond_pop_up {
+    visibility: hidden;
+    position: fixed;
+    z-index: 1;
+    background-color: rgba(0, 0, 0, 0.5);
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    overflow: auto;
+}
+
+/* Contenue du pop up pour mettre en forme */
+.conteneur-items {
+    margin: 30px;
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+}
+
+/* Mettre en colonne chaque item diff */
+.colonne {
+    flex: 1;
+    text-align: center;
+}
+
+.colonne h2 {
+    text-align: center;
+    color: #1C5880;
+}
+
+.colonne ul {
+    list-style-type: none;
+    padding: 0;
+}
+
+.colonne .lien_ajout {
+    display: inline-block;
+    text-align: center;
+    margin-bottom: 30px;
+}
+
+/* Bouton pour fermer pop up */
+.croix-container {
+    display: flex;
+    justify-content: flex-end;
+}
+
+button.croix-fermer {
+    color: white;
+    background-color: #d43a37;
+    border: 0;
+    width: 40px;
+    height: 40px;
+    cursor: pointer;
+}
+
+/* Bouton pour ajouter les items dans dashboard */
+button.add-button{
+    background-color: #1C5880;
+    border: 0;
+    color: white;
+    border-radius: 25px;
+    font-weight: bold;
+    font-size: 15px;
+    margin-top: 10px;
+    padding: 15px 20px;
+    cursor: pointer;
+}
+
+/* APERCU DES ITEMS SUR DASHBOARD */
+.apercu {
+    width: 400px !important;
+    /* max-width: 350px; */
+    height: 200px !important;
+    display: block; 
+    margin: auto;
+    background-color: #f1f1f1;
+    border-radius: 5px;
+    box-shadow: 0px 2px 5px rgba(0, 0, 0, 0.1);
+    transition: 0.3s ease-in-out;
+}
+/* 
+.apercu:hover {
+    border: #137C8B 2px solid;
+} */
+
+/* Supprimer un item */
+.delete-button {
+    background-color: #1C5880;
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: bold;
+    text-align: center;
+    font-size: 15px;
+    display: inline-block;
+    margin-top: 10px;
+    padding: 15px 20px;
+}
+
+.delete-button:hover {
+    background-color: #17496B;
+}
+
+/* ------------------- */
+
+form {
+    width: 50%;
+    background-color: rgba(255, 255, 255, 0.8);
+    border-radius: 10px;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    position: relative;
+    align-items: center;
+    margin: 2rem auto;
+    padding: 2rem;
+    background-color: #f9fafb;
+    border-radius: 20px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+}
+
+form label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  color: #333;
+}
+
+form input:not([type="submit"]),
+form select,
+form textarea {
+  width: 90%;
+  padding: 0.75rem 1rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 12px;
+  background-color: #fff;
+  font-size: 1rem;
+  box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+  transition: all 0.3s ease;
+  margin: 0 auto;
+}
+
+form input:not([type="submit"]):hover,
+form select:hover,
+form textarea:hover {
+  border-color: #2196f3;
+  background-color: #f0f8ff;
+  box-shadow: 0 4px 12px rgba(33, 150, 243, 0.2);
+  transform: translateY(-2px);
+}
+
+form input:not([type="submit"]):focus,
+form select:focus,
+form textarea:focus {
+  border-color: #2196f3;
+  outline: none;
+  box-shadow: 0 6px 20px rgba(33, 150, 243, 0.3);
+  background-color: #ffffff;
+  transform: translateY(-3px);
+}
+
+form select {
+  width: 95%;
+}
+
+
+.map-item {
+    width:600px;
+    height: 700px;
+    border-radius: 10px;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Supprime toutes les bordures du formulaire */
+fieldset {
+    border: none !important;
+    padding: 0;
+}
+
+/* Canva - graphique */
+.canvasgraph-container {
+    background-color: white;
+    margin: 10px;
+    width: 60%;
+    padding: 20px;
+    border-radius:10px ;
+}
+
+#graphique {
+    width: 100%;
+    height: 400px;
+}
+
+
+
+/* ---------------------- */
+
+/* Mon compte perso */
+.monCompte{
+        margin: 20px;
+}
+
+.monCompte h1{
+    text-align: center;
+    color: #1C5880;
+}
+
+.info-profile{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: #f1f1f1;
+    width: 50%;
+    padding: 15px;
+    height: 200px;
+    margin: 10px auto;
+    border-radius: 10px;
+    box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.modify-profile, .delete-profile, .list-user, .create-user{
+    background-color: #1C5880;
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: bold;
+    text-align: center;
+    font-size: 15px;
+    padding: 15px 20px;
+}
+
+.modify-profile:hover, .delete-profile:hover, .list-user:hover, .create-user:hover{
+    background-color: #17496B;
+}
+
+/* ---------------------- */
+
+/* Liste des utilisateurs */
+
+/* Suppression du style par défaut des listes */
+ul, li {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+/* Style des boutons */
+.delete-user, .update-user{
+    background-color: #1C5880;
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: bold;
+    text-align: center;
+    font-size: 15px;
+    padding: 15px 20px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease-in-out;
+}
+
+/* Effet hover */
+.delete-user:hover, .update-user:hover{
+    background-color: #17496B;
+}
+
+/* ---------------------- */
+
+/* Station */
+
+/* Conteneur principal pour centrer les sections */
+.container-station{
+    display: flex;
+    justify-content: center; /* Centre horizontalement */
+    align-items: flex-start; /* Alignement en haut */
+    gap: 30px; /* Espacement entre les blocs */
+    flex-wrap: wrap; /* Permet aux blocs de passer en colonne si la largeur est trop petite */
+    margin-top: 20px;
+}
+
+.station-info {
+    background-color: #f4f4f4;
+    padding: 20px;
+    border-radius: 10px;
+    width: 45%;
+    margin: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center  ;
+}
+
+
+/* Ajustement du tableau pour s'assurer qu'il ne dépasse pas */
+.station-data {
+    background-color: #f4f4f4;
+    padding: 20px;
+    border-radius: 10px;
+    width: 90%;
+    margin: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+.station-info h2 {
+    text-align: center;
+    color: #1C5880;
+}
+
+.data-title h2 {
+    text-align: center;
+    color: #1C5880;
+}
+
+.station-info p {
+    font-size: 20px;
+    line-height: 1.6;
+    color: #333;
+    padding: 5px 0;
+}
+
+/* ---- Carte Leaflet ---- */
+#small-map {
+    width: 200%;
+    border-radius: 10px;
+    margin-top: 20px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* ---- Bouton Ajouter la station ---- */
+.add-station {
+    background-color: #1C5880;
+    margin: 20px;
+    color: white;
+    text-decoration: none;
+    border-radius: 25px;
+    font-weight: bold;
+    text-align: center;
+    font-size: 15px;
+    padding: 15px 20px;
+    border: none;
+    cursor: pointer;
+    transition: background-color 0.3s ease-in-out;
+}
+
+.add-station:hover {
+    background-color: #17496B;
+}
+
+/* ---- Formulaire ---- */
+.form-station {
+    width: auto;
+    text-align: center;
+    margin: 20px 0;
+}
+
+input[type="date"] {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+/* ---- Tableau des données météo ---- */
+table {
+    width: auto;
+    margin: 20px auto;
+    border-collapse: collapse;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    background: white;
+}
+
+th, td {
+    padding: 12px;
+    border: 1px solid black; /* Bordure noire autour des cellules */
+    text-align: center; /* Texte centré */
+}
+
+th {
+    background-color: #1C5880; /* Couleur de fond pour l'en-tête */
+    padding: 8px;
+    color: white;
+}
+
+tr:nth-child(even) {
+    background-color: #f9f9f9; /* Couleur alternée pour les lignes */
+}
+
+/* ---------------------- */
+
+footer {
+    /* background: linear-gradient(#eee98f, #468BA9); */
+    background-color: #0C2333;
+    box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.1);
+    padding: 20px;
+    margin-top: 10px;
+    font-weight: bold;
+    color: #ffffff;
+    text-align: center;
+}
+
+/* style du swtich histogramme/courbe */
+
+.switch {
+    position: relative;
+    display: inline-block;
+    width: 50px;
+    height: 28px;
+  }
+
+  .switch input {
+    opacity: 0;
+    width: 0;
+    height: 0;
+  }
+
+  .slider {
+    position: absolute;
+    cursor: pointer;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-color: #ccc;
+    transition: .4s;
+    border-radius: 34px;
+    background-color: #4caf50;
+  }
+
+  .slider::before {
+    position: absolute;
+    content: "";
+    height: 22px;
+    width: 22px;
+    left: 3px;
+    bottom: 3px;
+    background-color: white;
+    transition: .4s;
+    border-radius: 50%;
+  }
+
+  input:checked + .slider {
+    background-color:rgb(48, 142, 168);
+  }
+
+  input:checked + .slider::before {
+    transform: translateX(22px);
+  }
+
+.leaflet-popup a {
+  display: inline-block;
+  background-color: #bfdbfe;      /* bleu clair */
+  color: #1e3a8a;                 /* bleu foncé */
+  font-weight: bold;
+  padding: 0.6rem 1.2rem;
+  border-radius: 1rem;
+  box-shadow: 0 6px 12px rgba(59, 130, 246, 0.3);
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+  text-decoration: none;
+  margin: 3px;
+}
+
+.leaflet-popup a:hover {
+  background-color: #93c5fd;      /* bleu un peu plus vif */
+  box-shadow: 0 8px 16px rgba(37, 99, 235, 0.4);
+}
+
+.container, .con {
+    width: 95%;
+    padding: 2rem;
+    background-color: #f9fafb;
+    border-radius: 1rem;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    box-sizing: border-box;
+    margin: 15px auto; /* Centre le conteneur */
+    transition: all 0.3s ease;
+    text-align: center;
+}
+
+.container h1 {
+    font-size: 1.75rem;
+    margin-bottom: 1.5rem;
+    color: #0C2333;
+}
+
+
+.demande-user {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #fff;
+  padding: 1rem 1.5rem;
+  border-radius: 0.75rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  margin-bottom: 1rem;
+  transition: all 0.3s ease;
+}
+
+.demande-user span {
+    font-size: 1rem;
+    font-weight: 500;
+    color: #374151;
+    flex-grow: 1;
+    margin-left: 1rem;
+}
+
+.button-container {
+    margin-top: 0;
+  display: flex;
+  gap: 0.75rem;
+}
+
+.button-container a {
+    margin-top: 0 !important;
+} 
+
+.button-container img {
+  width: 18px;
+  height: 18px;
+}
+
+.notif {
+    position: absolute;
+  top: 0;
+  right: 0;
+  background-color: red;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+
+/* Messagerie Instagram-like */
+.messagerie-container {
+    display: flex;
+    gap: 0;
+    background: #f0f3f6;
+    min-height: 600px;
+    border-radius: 18px;
+    box-shadow: 0 8px 32px rgba(44, 62, 80, 0.10);
+    margin: 40px auto;
+    max-width: 900px;
+    width: 100%;
+}
+
+.messagerie-sidebar {
+    width: 230px;
+    background: #e6eaf0;
+    border-radius: 18px 0 0 18px;
+    padding: 2rem 1rem 1rem 1rem;
+    box-shadow: 2px 0 8px rgba(44, 62, 80, 0.07);
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    min-height: 600px;
+}
+
+.messagerie-sidebar h3 {
+    font-size: 1.1rem;
+    color: #1C5880;
+    margin-bottom: 0.5rem;
+    margin-top: 0;
+    font-weight: bold;
+}
+
+.messagerie-sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 1.5rem 0;
+}
+
+.messagerie-sidebar li {
+    margin-bottom: 0.5rem;
+}
+
+.messagerie-sidebar a {
+    display: block;
+    padding: 0.5rem 1rem;
+    border-radius: 8px;
+    color: #0C2333;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background 0.2s, color 0.2s;
+}
+
+.messagerie-sidebar a.active,
+.messagerie-sidebar a:hover {
+    background: #bbf7d0;
+    color: #166534;
+}
+
+.messagerie-chat {
+    flex: 1;
+    background: #fff;
+    border-radius: 0 18px 18px 0;
+    padding: 2rem 2rem 1rem 2rem;
+    display: flex;
+    flex-direction: column;
+    min-height: 600px;
+    justify-content: flex-end;
+}
+
+.messagerie-chat h2 {
+    text-align: center;
+    color: #1C5880;
+    margin-bottom: 1.5rem;
+    font-size: 1.3rem;
+    font-weight: bold;
+}
+
+.messages {
+    flex: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 0.7rem;
+    padding-bottom: 1rem;
+    max-height: 400px;
+}
+
+.message {
+    display: flex;
+    flex-direction: column;
+    max-width: 65%;
+    margin-bottom: 0.2rem;
+    padding: 0.5rem 1rem;
+    border-radius: 18px;
+    background: #e6eaf0;
+    align-self: flex-start;
+    box-shadow: 0 2px 8px rgba(44, 62, 80, 0.07);
+    position: relative;
+    word-break: break-word;
+}
+
+.message.sent {
+    align-self: flex-end;
+    background: #bbf7d0;
+    color: #166534;
+    border-bottom-right-radius: 6px;
+    border-bottom-left-radius: 18px;
+}
+
+.message.received {
+    align-self: flex-start;
+    background: #f0f3f6;
+    color: #0C2333;
+    border-bottom-left-radius: 6px;
+    border-bottom-right-radius: 18px;
+}
+
+.message .author {
+    font-size: 0.9em;
+    font-weight: bold;
+    color: #1C5880;
+    margin-bottom: 0.1em;
+}
+
+.message.sent .author {
+    color: #166534;
+    text-align: right;
+}
+
+.message .date {
+    font-size: 0.8em;
+    color: #888;
+    margin-bottom: 0.2em;
+    text-align: right;
+}
+
+.message.sent .date {
+    color: #166534;
+}
+
+.message p {
+    margin: 0.2em 0 0 0;
+    font-size: 1.05em;
+    line-height: 1.4;
+    word-break: break-word;
+}
+
+.messagerie-chat form {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-end;
+    margin-top: 1.5rem;
+    background: #f0f3f6;
+    border-radius: 12px;
+    padding: 1rem;
+    box-shadow: 0 2px 8px rgba(44, 62, 80, 0.07);
+}
+
+.messagerie-chat textarea {
+    flex: 1;
+    border-radius: 10px;
+    border: 1.5px solid #bbf7d0;
+    padding: 0.7rem 1rem;
+    font-size: 1rem;
+    resize: none;
+    min-height: 40px;
+    background: #fff;
+    transition: border 0.2s;
+}
+
+.messagerie-chat textarea:focus {
+    border: 2px solid #1C5880;
+    outline: none;
+}
+
+.messagerie-chat button[type="submit"] {
+    background: #1C5880;
+    color: #fff;
+    border: none;
+    border-radius: 10px;
+    padding: 0.7rem 1.5rem;
+    font-size: 1rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.messagerie-chat button[type="submit"]:hover {
+    background: #166534;
+}
+
+@media (max-width: 900px) {
+    .messagerie-container {
+        flex-direction: column;
+        max-width: 100vw;
+        min-height: 0;
+    }
+    .messagerie-sidebar {
+        width: 100%;
+        border-radius: 18px 18px 0 0;
+        min-height: 0;
+        flex-direction: row;
+        gap: 2rem;
+        padding: 1rem;
+        box-shadow: none;
+    }
+    .messagerie-chat {
+        border-radius: 0 0 18px 18px;
+        padding: 1rem;
+        min-height: 0;
+    }
+}
+
+.dashboard-icon {
+    width: 18px; 
+    height: 18px; 
+}
+
+.dashboard-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* 2 colonnes */
+  gap: 1rem; /* espace entre les colonnes/lignes */
+  width: 80%;
+}
+
+.dashboard-container2 {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 80%;
+    margin: 0 auto;
+}
+
+.dashboard-search-form  {
+width: 100%;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+}
+
+.search-dash {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+}
+
+.dashboard-search-form span {
+    font-size: 16px;
+}
+
+.dashboard-search-form a {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    text-decoration: none;
+    color: inherit;
+}
+
+.dashboard-search-form img {
+    width: 22px;
+    height: 22px;
+}
+
+.dashboard-search-input {
+    padding: 12px 16px;
+    width: 300px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 16px;
+}
+
+.dashboard-search-btn {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    background-color: #007BFF;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+@media (max-width: 700px) {
+    .dashboard-search-btn {
+        width: 100%;
+        font-size: 15px;
+        padding: 10px 0;
+    }
+}
+
+a .etoile-fav {
+    width: 24px;
+    height: 24px;
+    vertical-align: middle;
+}
+
+img .etoile-fav {
+    background: none;
+    border: none;
+    cursor: pointer;
+    margin-left: 10px;
+}
+
+.messagerie-chat form {
+    width: 70%;
+    margin: 1.5rem auto 0 auto;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    background: #f0f3f6;
+    border-radius: 12px;
+    padding: 1rem;
+    box-shadow: 0 2px 8px rgba(44, 62, 80, 0.07);
+}
+
+.messagerie-form-bar {
+    width: 70%;
+    margin: 1.5rem auto 0 auto;
+    display: flex;
+    gap: 1rem;
+    align-items: flex-end;
+    background: #f0f3f6;
+    border-radius: 12px;
+    padding: 1rem;
+    box-shadow: 0 2px 8px rgba(44, 62, 80, 0.07);
+}
+
+.btn-item-popup {
+    background: #1C5880;
+    color: #fff;
+    border: none;
+    border-radius: 50%;
+    width: 36px;
+    height: 36px;
+    font-size: 1.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    margin-right: 0.5rem;
+    transition: background 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.btn-item-popup:hover {
+    background: #166534;
+}
+
+.popup-bonjour-bg {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0,0,0,0.4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.popup-bonjour-content {
+    width: 80vw;
+    height: 60vh;
+    overflow-y: auto;
+    position: relative;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 4px 24px rgba(44,62,80,0.18);
+    padding: 32px 24px;
+    text-align: center;
+    min-width: 280px;
+    max-width: 95vw;
+    max-height: 90vh;
+}
+
+.close-popup {
+    position: absolute;
+    top: 10px;
+    right: 18px;
+    cursor: pointer;
+    font-size: 2rem;
+    color: #333;
+    background: none;
+    border: none;
+    z-index: 1;
+    transition: color 0.2s;
+}
+.close-popup:hover {
+    color: #007BFF;
+}
+
+/* Responsive pour mobile */
+@media (max-width: 700px) {
+    .popup-bonjour-content {
+        width: 96vw;
+        height: 70vh;
+        padding: 16px 6px;
+    }
+    .close-popup {
+        top: 8px;
+        right: 10px;
+        font-size: 1.6rem;
+    }
+}
+
+
+
+.popup-bonjour-bg {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(44,62,80,0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1000;
+}
+.popup-bonjour-content {
+    background: #fff;
+    border-radius: 18px;
+    padding: 2rem 2rem 1rem 2rem;
+    min-width: 300px;
+    max-width: 80vw;
+    max-height: 60vh;
+    overflow-y: auto;
+    box-shadow: 0 8px 32px rgba(44, 62, 80, 0.15);
+    position: relative;
+}
+.close-popup {
+    position: absolute;
+    top: 10px; right: 18px;
+    background: none;
+    border: none;
+    font-size: 2rem;
+    color: #1C5880;
+    cursor: pointer;
+}
+.popup-items-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2rem;
+    justify-content: center;
+}
+
+.item-link-surbrillance {
+    display: inline-block;
+    background: #bbf7d0;
+    color: #166534;
+    font-weight: bold;
+    padding: 0.5em 1em;
+    border-radius: 8px;
+    text-decoration: none;
+    margin: 0.5em 0;
+    transition: background 0.2s;
+}
+.item-link-surbrillance:hover {
+    background: #1C5880;
+    color: #fff;
+}
+
+.ajout-container {
+    height: 357px;
+    width: 400px;
+}
